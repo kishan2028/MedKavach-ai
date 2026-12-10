@@ -297,3 +297,6 @@ server/                 # Modular Express 5 security, cache, validator, heuristi
 server.ts               # Express 5 entry point
 docs/                   # PLAN.md, DECISIONS.md (ADRs), CODE_QUALITY_REPORT.md
 ```
+
+**AUTHOR**
+Kishan Sah
