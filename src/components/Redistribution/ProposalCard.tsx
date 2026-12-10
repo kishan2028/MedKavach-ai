@@ -25,10 +25,10 @@ export const ProposalCard = memo(function ProposalCard({
   return (
     <article
       aria-label={`Transfer proposal ${proposal.proposalId}`}
-      className="bg-slate-900/70 rounded-2xl border border-slate-700/60 p-4 flex flex-col gap-3"
+      className="bg-[var(--stadium-surface-elevated)] rounded-2xl border border-[var(--stadium-border)] p-4 flex flex-col gap-3"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h4 className="text-sm font-bold text-white">
+        <h4 className="text-sm font-bold text-[var(--stadium-text-primary)]">
           {proposal.sourceFacilityId} → {proposal.targetFacilityId} · {proposal.medicineId} ({proposal.transferUnits} units)
         </h4>
         <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-900/50 text-sky-300 border border-sky-500/40">
@@ -36,12 +36,12 @@ export const ProposalCard = memo(function ProposalCard({
         </span>
       </div>
 
-      <p className="text-xs text-slate-300">{proposal.rationale}</p>
+      <p className="text-xs text-[var(--stadium-text-secondary)]">{proposal.rationale}</p>
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-slate-400">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-[var(--stadium-text-muted)]">
         <span>Target Runway: <strong className="text-emerald-400">{proposal.targetDaysRemainingBefore}d → {proposal.targetDaysRemainingAfter}d</strong></span>
         <span>Batch Expiry: <strong className="text-amber-300">{proposal.batchId} ({proposal.batchDaysUntilExpiry}d)</strong></span>
-        <span>Transit: <strong className="text-slate-200">{proposal.distanceKm} km / {proposal.transitHours}h</strong></span>
+        <span>Transit: <strong className="text-[var(--stadium-text-primary)]">{proposal.distanceKm} km / {proposal.transitHours}h</strong></span>
         <span>Wastage Saved: <strong className="text-emerald-300">{proposal.wastagePreventedUnits} units</strong></span>
       </div>
 
@@ -58,7 +58,7 @@ export const ProposalCard = memo(function ProposalCard({
             <button
               type="button"
               onClick={() => onStatusChange(proposal.proposalId, ProposalStatus.Declined)}
-              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 text-slate-200 hover:bg-slate-600 focus:outline-none focus:ring-2 focus:ring-slate-400"
+              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--stadium-border)] text-[var(--stadium-text-primary)] hover:bg-[var(--stadium-border-strong)] focus:outline-none focus:ring-2 focus:ring-[var(--stadium-border)]"
             >
               {declineLabel}
             </button>

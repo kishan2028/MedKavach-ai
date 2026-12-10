@@ -21,8 +21,8 @@ export const ExpiryHeatmap = memo(function ExpiryHeatmap({ risks }: { risks: Exp
   const rows = Math.max(1, Math.ceil(visible.length / cols));
 
   return (
-    <div className="bg-slate-900/60 rounded-2xl border border-slate-700/50 p-5 flex flex-col gap-3">
-      <h3 className="text-base font-bold text-white flex items-center gap-2">
+    <div className="bg-[var(--stadium-surface-elevated)] rounded-2xl border border-[var(--stadium-border)] p-5 flex flex-col gap-3">
+      <h3 className="text-base font-bold text-[var(--stadium-text-primary)] flex items-center gap-2">
         <span aria-hidden="true">🔥</span> Batch Expiry Wastage Heatmap
       </h3>
 
@@ -40,9 +40,9 @@ export const ExpiryHeatmap = memo(function ExpiryHeatmap({ risks }: { risks: Exp
           const y = Math.floor(idx / cols) * (cellH + 8);
           return (
             <g key={`${r.facilityId}-${r.batchId}`}>
-              <rect x={x} y={y} width={cellW} height={cellH} rx={10} fill={CELL_FILL[r.riskLevel]} stroke="#334155" />
-              <text x={x + 10} y={y + 20} fill="#f8fafc" fontSize="11" fontWeight="700">{r.batchId} · {r.facilityId}</text>
-              <text x={x + 10} y={y + 37} fill="#cbd5e1" fontSize="10">{r.daysUntilExpiry}d left · {r.batchQuantity} units</text>
+              <rect x={x} y={y} width={cellW} height={cellH} rx={10} fill={CELL_FILL[r.riskLevel]} stroke="var(--stadium-border)" />
+              <text x={x + 10} y={y + 20} fill="var(--stadium-text-primary)" fontSize="11" fontWeight="700">{r.batchId} · {r.facilityId}</text>
+              <text x={x + 10} y={y + 37} fill="var(--stadium-text-secondary)" fontSize="10">{r.daysUntilExpiry}d left · {r.batchQuantity} units</text>
               <text x={x + 10} y={y + 53} fill="#fde68a" fontSize="10" fontWeight="700">Wastage risk: {r.atRiskWastageUnits}</text>
             </g>
           );

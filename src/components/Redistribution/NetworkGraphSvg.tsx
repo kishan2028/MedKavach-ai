@@ -18,8 +18,8 @@ export const NetworkGraphSvg = memo(function NetworkGraphSvg({
   const facMap = new Map(facilities.map((f) => [f.id, f]));
 
   return (
-    <div className="bg-slate-900/60 rounded-2xl border border-slate-700/50 p-5 flex flex-col gap-3">
-      <h3 className="text-base font-bold text-white flex items-center gap-2">
+    <div className="bg-[var(--stadium-surface-elevated)] rounded-2xl border border-[var(--stadium-border)] p-5 flex flex-col gap-3">
+      <h3 className="text-base font-bold text-[var(--stadium-text-primary)] flex items-center gap-2">
         <span aria-hidden="true">🗺️</span> Regional Redistribution Topology
       </h3>
 
@@ -31,18 +31,18 @@ export const NetworkGraphSvg = memo(function NetworkGraphSvg({
         ))}
       </ul>
 
-      <svg viewBox="0 0 480 230" aria-hidden="true" role="presentation" className="w-full rounded-xl bg-slate-950/60 border border-slate-800">
+      <svg viewBox="0 0 480 230" aria-hidden="true" role="presentation" className="w-full rounded-xl bg-[var(--stadium-surface)] border border-[var(--stadium-border)]">
         {proposals.map((p) => {
           const src = facMap.get(p.sourceFacilityId);
           const dst = facMap.get(p.targetFacilityId);
           if (!src || !dst) return null;
-          const color = p.status === ProposalStatus.Declined ? '#475569' : '#10b981';
+          const color = p.status === ProposalStatus.Declined ? 'var(--stadium-text-muted)' : 'var(--stadium-green)';
           const midX = (src.x + dst.x) / 2;
           const midY = (src.y + dst.y) / 2 - 8;
           return (
             <g key={p.proposalId}>
               <line x1={src.x} y1={src.y} x2={dst.x} y2={dst.y} stroke={color} strokeWidth={2.5} strokeDasharray={p.status === ProposalStatus.Pending ? '5,4' : undefined} />
-              <text x={midX} y={midY} fill="#38bdf8" fontSize="10" fontWeight="700" textAnchor="middle">
+              <text x={midX} y={midY} fill="var(--stadium-blue)" fontSize="10" fontWeight="700" textAnchor="middle">
                 {p.transferUnits}u ({p.medicineId})
               </text>
             </g>
@@ -50,8 +50,8 @@ export const NetworkGraphSvg = memo(function NetworkGraphSvg({
         })}
         {facilities.map((f) => (
           <g key={f.id}>
-            <circle cx={f.x} cy={f.y} r={22} fill="#0f172a" stroke="#0ea5e9" strokeWidth={2.5} />
-            <text x={f.x} y={f.y + 4} fill="#f8fafc" fontSize="10" fontWeight="800" textAnchor="middle">{f.shortCode}</text>
+            <circle cx={f.x} cy={f.y} r={22} fill="var(--stadium-surface)" stroke="var(--stadium-blue)" strokeWidth={2.5} />
+            <text x={f.x} y={f.y + 4} fill="var(--stadium-text-primary)" fontSize="10" fontWeight="800" textAnchor="middle">{f.shortCode}</text>
           </g>
         ))}
       </svg>

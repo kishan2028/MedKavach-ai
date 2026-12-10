@@ -34,16 +34,16 @@ export const DecisionIntelligence = memo(function DecisionIntelligence({
     >
       <div className="glass-card p-5 flex flex-col gap-4">
         <div>
-          <h2 className="text-lg font-bold text-white flex items-center gap-2">
+          <h2 className="text-lg font-bold text-[var(--stadium-text-primary)] flex items-center gap-2">
             <span aria-hidden="true">✨</span> AI Decision Intelligence Briefing
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[var(--stadium-text-muted)] mt-1">
             Explains root causes of shortages, impacted facilities, and prioritized redistribution/procurement steps via secure server-side AI.
           </p>
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <label htmlFor="ai-focus-question" className="text-xs text-slate-400 font-medium">
+          <label htmlFor="ai-focus-question" className="text-xs text-[var(--stadium-text-muted)] font-medium">
             Supply Chain Inquiry
           </label>
           <input
@@ -52,7 +52,7 @@ export const DecisionIntelligence = memo(function DecisionIntelligence({
             maxLength={300}
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
-            className="bg-slate-800/80 border border-slate-600/60 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="bg-[var(--stadium-surface-elevated)] border border-[var(--stadium-border)] rounded-xl px-3 py-2 text-sm text-[var(--stadium-text-primary)] focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
 
@@ -74,29 +74,29 @@ export const DecisionIntelligence = memo(function DecisionIntelligence({
         )}
 
         {insight && (
-          <article className="bg-slate-900/70 rounded-2xl border border-slate-700/60 p-5 flex flex-col gap-4">
+          <article className="bg-[var(--stadium-surface-elevated)] rounded-2xl border border-[var(--stadium-border)] p-5 flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm font-bold text-emerald-300">{insight.summary}</p>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--stadium-surface)] text-[var(--stadium-text-secondary)] border border-[var(--stadium-border)]">
                 {insight.generatedBy} · {insight.cached ? 'SHA-256 Cache Hit' : 'Live Compute'} · {insight.latencyMs}ms
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
-              <div className="bg-slate-950/50 rounded-xl p-3 border border-slate-800">
-                <h3 className="font-bold text-white mb-2">Why Shortages Occur</h3>
-                <ul className="list-disc pl-4 space-y-1 text-slate-300">
+              <div className="bg-[var(--stadium-surface)] rounded-xl p-3 border border-[var(--stadium-border)]">
+                <h3 className="font-bold text-[var(--stadium-text-primary)] mb-2">Why Shortages Occur</h3>
+                <ul className="list-disc pl-4 space-y-1 text-[var(--stadium-text-secondary)]">
                   {insight.whyShortageOccurs.map((item, idx) => <li key={idx}>{item}</li>)}
                 </ul>
               </div>
-              <div className="bg-slate-950/50 rounded-xl p-3 border border-slate-800">
-                <h3 className="font-bold text-white mb-2">Affected Facilities</h3>
+              <div className="bg-[var(--stadium-surface)] rounded-xl p-3 border border-[var(--stadium-border)]">
+                <h3 className="font-bold text-[var(--stadium-text-primary)] mb-2">Affected Facilities</h3>
                 <ul className="list-disc pl-4 space-y-1 text-amber-300">
                   {insight.affectedFacilities.map((item, idx) => <li key={idx}>{item}</li>)}
                 </ul>
               </div>
-              <div className="bg-slate-950/50 rounded-xl p-3 border border-slate-800">
-                <h3 className="font-bold text-white mb-2">Recommended Actions</h3>
+              <div className="bg-[var(--stadium-surface)] rounded-xl p-3 border border-[var(--stadium-border)]">
+                <h3 className="font-bold text-[var(--stadium-text-primary)] mb-2">Recommended Actions</h3>
                 <ul className="list-disc pl-4 space-y-1 text-emerald-300">
                   {insight.recommendedActions.map((item, idx) => <li key={idx}>{item}</li>)}
                 </ul>

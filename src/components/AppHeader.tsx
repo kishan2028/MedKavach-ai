@@ -1,11 +1,13 @@
 // ============================================================
 // src/components/AppHeader.tsx
-// Sticky header with scenario switcher, RTL language menu, & tablist
+// Sticky header with scenario switcher, RTL language menu, theme toggle, & tablist
 // ============================================================
 
 import { memo } from 'react';
+import { Sun, Moon } from 'lucide-react';
 import { UI_TRANSLATIONS } from '@/lib/constants';
 import { LanguageCode, ScenarioId, TabId } from '@/types';
+import { useTheme } from '@/context/ThemeContext';
 
 interface AppHeaderProps {
   activeTab: TabId;
@@ -35,9 +37,10 @@ export const AppHeader = memo(function AppHeader({
   onReset,
 }: AppHeaderProps) {
   const copy = UI_TRANSLATIONS[language];
+  const { theme, toggleTheme } = useTheme();
 
   return (
-    <header aria-label="MedKavach AI application header" className="sticky top-0 z-40 bg-[#020817]/90 backdrop-blur border-b border-slate-800/80">
+    <header aria-label="MedKavach AI application header" className="sticky top-0 z-40 bg-[var(--stadium-surface)]/90 backdrop-blur border-b border-[var(--stadium-border)]">
       <div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-sky-500 flex items-center justify-center text-white font-black shadow-lg" aria-hidden="true">
@@ -45,12 +48,12 @@ export const AppHeader = memo(function AppHeader({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-base font-black text-white leading-tight">{copy.appName}</h1>
+              <h1 className="text-base font-black text-[var(--stadium-text-primary)] leading-tight">{copy.appName}</h1>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-500/40">
                 ● {copy.liveBadge}
               </span>
             </div>
-            <p className="text-xs text-slate-400">{copy.tagline}</p>
+            <p className="text-xs text-[var(--stadium-text-muted)]">{copy.tagline}</p>
           </div>
         </div>
 
@@ -60,7 +63,7 @@ export const AppHeader = memo(function AppHeader({
             id="scenario-select"
             value={scenario}
             onChange={(e) => onSelectScenario(e.target.value as ScenarioId)}
-            className="bg-slate-800/80 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="bg-[var(--stadium-surface-elevated)] border border-[var(--stadium-border)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--stadium-text-primary)] focus:outline-none focus:ring-2 focus:ring-emerald-500"
           >
             <option value={ScenarioId.Benchmark}>Benchmark: Facilities A, B, C (X, Y, Z)</option>
             <option value={ScenarioId.RegionalNetwork}>Extended: 4-Hospital Network</option>
@@ -71,7 +74,7 @@ export const AppHeader = memo(function AppHeader({
             id="language-select"
             value={language}
             onChange={(e) => onSelectLanguage(e.target.value as LanguageCode)}
-            className="bg-slate-800/80 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="bg-[var(--stadium-surface-elevated)] border border-[var(--stadium-border)] rounded-lg px-2.5 py-1.5 text-xs text-[var(--stadium-text-primary)] focus:outline-none focus:ring-2 focus:ring-emerald-500"
           >
             <option value={LanguageCode.English}>English (EN)</option>
             <option value={LanguageCode.Spanish}>Español (ES)</option>
@@ -81,8 +84,17 @@ export const AppHeader = memo(function AppHeader({
 
           <button
             type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+            className="p-2 rounded-lg bg-[var(--stadium-surface-elevated)] border border-[var(--stadium-border)] text-[var(--stadium-text-primary)] hover:bg-[var(--stadium-border)] focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors"
+          >
+            {theme === 'light' ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
+          </button>
+
+          <button
+            type="button"
             onClick={onReset}
-            className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+            className="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[var(--stadium-surface-elevated)] text-[var(--stadium-text-secondary)] border border-[var(--stadium-border)] hover:bg-[var(--stadium-border)] focus:outline-none focus:ring-2 focus:ring-emerald-500"
           >
             Reset Data
           </button>
@@ -104,8 +116,8 @@ export const AppHeader = memo(function AppHeader({
                 onClick={() => onSelectTab(tab.id)}
                 className={`relative flex items-center gap-1.5 px-3 py-2.5 text-xs font-semibold rounded-t-lg transition-all whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-inset ${
                   isActive
-                    ? 'text-white bg-slate-800/60 border-b-2 border-emerald-500'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/30'
+                    ? 'text-[var(--stadium-text-primary)] bg-[var(--stadium-surface-elevated)] border-b-2 border-emerald-500'
+                    : 'text-[var(--stadium-text-muted)] hover:text-[var(--stadium-text-primary)] hover:bg-[var(--stadium-surface-elevated)]'
                 }`}
               >
                 <span aria-hidden="true">{tab.icon}</span>

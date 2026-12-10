@@ -4,6 +4,7 @@
 // ============================================================
 
 import { AppContextProvider } from '@/context/AppContext';
+import { ThemeProvider } from '@/context/ThemeContext';
 import { useAppContext } from '@/context/contextRef';
 import { useAiInsights } from '@/hooks/useAiInsights';
 import { LanguageCode, TabId } from '@/types';
@@ -23,7 +24,7 @@ function AppShell() {
   const isRtl = ctx.language === LanguageCode.Arabic;
 
   return (
-    <div dir={isRtl ? 'rtl' : 'ltr'} className={`min-h-screen flex flex-col bg-[#020817] text-slate-100 ${isRtl ? 'font-arabic' : ''}`}>
+    <div dir={isRtl ? 'rtl' : 'ltr'} className={`min-h-screen flex flex-col bg-[var(--stadium-bg)] text-[var(--stadium-text-primary)] ${isRtl ? 'font-arabic' : ''}`}>
       <AppHeader
         activeTab={ctx.activeTab}
         onSelectTab={ctx.setActiveTab}
@@ -91,8 +92,10 @@ function AppShell() {
 
 export default function App() {
   return (
-    <AppContextProvider>
-      <AppShell />
-    </AppContextProvider>
+    <ThemeProvider>
+      <AppContextProvider>
+        <AppShell />
+      </AppContextProvider>
+    </ThemeProvider>
   );
 }

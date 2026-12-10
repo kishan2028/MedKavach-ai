@@ -29,9 +29,9 @@ export const KpiStrip = memo(function KpiStrip({
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
       {cards.map((c) => (
         <article key={c.label} className="glass-card p-4 flex flex-col gap-1">
-          <span className="text-xs font-medium text-slate-400">{c.label}</span>
+          <span className="text-xs font-medium text-[var(--stadium-text-muted)]">{c.label}</span>
           <span className={`text-3xl font-black ${c.color}`}>{c.val}</span>
-          <span className="text-xs text-slate-400">{c.sub}</span>
+          <span className="text-xs text-[var(--stadium-text-muted)]">{c.sub}</span>
         </article>
       ))}
     </div>

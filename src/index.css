@@ -1,19 +1,45 @@
 @import "tailwindcss";
 
 :root {
+  /* Light theme (default) */
+  --stadium-bg: #f8fafc;
+  --stadium-surface: #ffffff;
+  --stadium-surface-elevated: #f1f5f9;
+  --stadium-text-primary: #0f172a;
+  --stadium-text-secondary: #475569;
+  --stadium-text-muted: #94a3b8;
+  --stadium-border: #e2e8f0;
+  --stadium-border-strong: #cbd5e1;
+  --stadium-green: #059669;
+  --stadium-blue: #0284c7;
+  --stadium-gold: #d97706;
+  --stadium-red: #dc2626;
+  --stadium-focus: #059669;
+}
+
+/* Dark theme */
+.dark {
   --stadium-bg: #020817;
   --stadium-surface: #0f172a;
+  --stadium-surface-elevated: #1e293b;
+  --stadium-text-primary: #f1f5f9;
+  --stadium-text-secondary: #cbd5e1;
+  --stadium-text-muted: #94a3b8;
+  --stadium-border: #334155;
+  --stadium-border-strong: #475569;
   --stadium-green: #10b981;
   --stadium-blue: #0ea5e9;
   --stadium-gold: #f59e0b;
   --stadium-red: #ef4444;
+  --stadium-focus: #10b981;
 }
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--stadium-bg);
-  color: #f1f5f9;
+  color: var(--stadium-text-primary);
   margin: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .font-arabic {
@@ -21,18 +47,23 @@ body {
 }
 
 .glass-card {
-  background: rgba(15, 23, 42, 0.7);
+  background: color-mix(in srgb, var(--stadium-surface) 85%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(148, 163, 184, 0.12);
+  border: 1px solid var(--stadium-border);
   border-radius: 1rem;
 }
 
 /* WCAG 2.4.7 Focus Visible */
 :focus-visible {
-  outline: 2px solid var(--stadium-green);
+  outline: 2px solid var(--stadium-focus);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* Theme transition for smooth switching */
+*, *::before, *::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
 @keyframes fadeIn {

@@ -26,28 +26,28 @@ export const ProcurementPlanner = memo(function ProcurementPlanner({
     <section aria-label="Intelligent Procurement Planning" className="flex flex-col gap-5 fade-in">
       <div className="glass-card p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="text-lg font-bold text-white flex items-center gap-2">
+          <h2 className="text-lg font-bold text-[var(--stadium-text-primary)] flex items-center gap-2">
             <span aria-hidden="true">📦</span> Intelligent Procurement Planning
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[var(--stadium-text-muted)] mt-1">
             Accounts for active inter-facility transfers, consumption trends, safety stock, and supplier replenishment lead times.
           </p>
         </div>
         <div className="text-right">
-          <span className="text-xs text-slate-400 block">Projected Order Budget</span>
+          <span className="text-xs text-[var(--stadium-text-muted)] block">Projected Order Budget</span>
           <span className="text-2xl font-black text-sky-400">${totalBudget.toLocaleString()}</span>
         </div>
       </div>
 
       {recommendations.length === 0 ? (
-        <div className="text-center py-8 text-slate-400 bg-slate-900/40 rounded-2xl border border-slate-800">
+        <div className="text-center py-8 text-[var(--stadium-text-muted)] bg-[var(--stadium-surface-elevated)] rounded-2xl border border-[var(--stadium-border)]">
           <p>No external purchase orders required — projected stock stays above reorder points.</p>
         </div>
       ) : (
-        <div className="bg-slate-900/60 rounded-2xl border border-slate-700/50 p-5 overflow-x-auto">
+        <div className="bg-[var(--stadium-surface-elevated)] rounded-2xl border border-[var(--stadium-border)] p-5 overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-slate-700/60 text-slate-400">
+              <tr className="border-b border-[var(--stadium-border)] text-[var(--stadium-text-muted)]">
                 <th className="py-2 pr-3">Facility</th>
                 <th className="py-2 pr-3">Medicine</th>
                 <th className="py-2 pr-3">Post-Transfer Stock</th>
@@ -60,7 +60,7 @@ export const ProcurementPlanner = memo(function ProcurementPlanner({
             </thead>
             <tbody>
               {recommendations.map((rec) => (
-                <tr key={`${rec.facilityId}-${rec.medicineId}`} className="border-b border-slate-800/60 text-slate-200">
+                <tr key={`${rec.facilityId}-${rec.medicineId}`} className="border-b border-[var(--stadium-border)] text-[var(--stadium-text-primary)]">
                   <td className="py-2 pr-3 font-semibold">{facMap.get(rec.facilityId) ?? rec.facilityId}</td>
                   <td className="py-2 pr-3">{medMap.get(rec.medicineId) ?? rec.medicineId}</td>
                   <td className="py-2 pr-3">{rec.projectedPostTransferStock}</td>
