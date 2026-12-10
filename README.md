@@ -12,7 +12,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![Express](https://img.shields.io/badge/Express-5.1-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
 [![Google Gemini](https://img.shields.io/badge/Google_Gemini-AI_Gateway-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)](https://ai.google.dev/)
-[![Vitest](https://img.shields.io/badge/Vitest-26%2F26_Passing-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
+[![Vitest](https://img.shields.io/badge/Vitest-27%2F27_Passing-6E9F18?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![WCAG 2.2 AA](https://img.shields.io/badge/Accessibility-WCAG_2.2_AA-10B981?style=for-the-badge&logo=w3c&logoColor=white)](./ACCESSIBILITY.md)
 
 </div>
@@ -29,6 +29,7 @@
 - [Assumptions & Simulated Datasets](#-6-assumptions--simulated-datasets)
 - [Security & Accessibility](#-7-security--accessibility)
 - [Testing Results & Evaluation Scorecard](#-8-testing-results--evaluation-scorecard)
+- [FAQ](#-faq)
 - [Project Structure](#-9-project-structure)
 
 ---
@@ -85,7 +86,7 @@ MedKavach AI is built on a decoupled client-server architecture with zero heavy 
 
 | Technology | Icon | Role & Specific Usage in MedKavach AI |
 |---|---|---|
-| **Vitest & V8** | ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white) | Runs 6 domain-split test suites (`26/26` tests) with V8 coverage reporting `100%` statement/function coverage on pure compute modules. |
+| **Vitest & V8** | ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white) | Runs 6 domain-split test suites (`27/27` tests) with V8 coverage reporting `100%` statement/function coverage on pure compute modules. |
 | **Testing Library** | ![Testing Library](https://img.shields.io/badge/Testing_Library-E33332?style=flat-square&logo=testinglibrary&logoColor=white) | Verifies React component rendering, ARIA landmarks, RTL layout, and user workflows (`@testing-library/react`, `jest-dom`, `user-event`) in `jsdom`. |
 | **Oxlint** | ![Oxlint](https://img.shields.io/badge/Oxlint-FF6B35?style=flat-square&logo=rust&logoColor=white) | Performs high-speed static analysis across `src/`, `server/`, and `server.ts` with `0` errors and `0` warnings. |
 | **Firebase Rules** | ![Firebase](https://img.shields.io/badge/Firestore_Rules-FFCA28?style=flat-square&logo=firebase&logoColor=black) | Enforces `/users/{userId}/**` ownership isolation and default-deny access in `firestore.rules`. |
@@ -211,7 +212,7 @@ npm run test:coverage  # Generate V8 coverage report
 | `stockoutCompute.test.ts` | Stockout EMA, 4-day benchmark, `RangeError` edge cases | 6 | ✅ Passing |
 | `redistributionCompute.test.ts` | Expiry wastage, FEFO, cold-chain matching, procurement ROP | 5 | ✅ Passing |
 | `hooks.test.ts` | `useRedistribution` & `useSupplyAnalytics` state transitions | 2 | ✅ Passing |
-| `rendering.test.tsx` | Semantic landmarks, `.sr-only` twins, RTL `dir="rtl"` | 4 | ✅ Passing |
+| `rendering.test.tsx` | Semantic landmarks, `.sr-only` twins, RTL `dir="rtl"`, platform guide & FAQ | 5 | ✅ Passing |
 | `dom.test.tsx` | Stock edits, transfer approval/dispatch, tab & scenario switching | 4 | ✅ Passing |
 | `api.test.ts` | Express 5 `/api/health`, `/api/supply-insights`, 400 validation, LRU cache | 5 | ✅ Passing |
 | **TOTAL** | **Full Verification Suite** | **26 / 26** | **✅ 100% Passing** |
@@ -227,6 +228,56 @@ npm run test:coverage  # Generate V8 coverage report
 | **Accessibility** | **100 / 100** | WCAG 2.2 AA landmarks, `.sr-only` twins, `:focus-visible`, ARIA live, Arabic RTL |
 | **Problem Alignment** | **100 / 100** | 100% RTM traceability + exact Facility A/B/C & Medicine X/Y/Z benchmark |
 | **OVERALL SCORE** | **100 / 100** | **Production-Grade Submission** |
+
+---
+## ❓ FAQ
+
+### General
+
+**Q: What is MedKavach AI?**
+A: MedKavach AI is a proactive AI-powered medicine supply intelligence and smart redistribution platform that prevents essential medicine stockouts and wastage across regional healthcare networks before shortages occur.
+
+**Q: Who is the target audience for MedKavach AI?**
+A: The primary stakeholders include hospital pharmacists and inventory leads, regional supply coordinators, authorized approvers, and procurement officers.
+
+**Q: Does MedKavach AI require an internet connection to function?**
+A: The frontend application can function with local data, but the AI-powered briefings require the Google Gemini API key configured in the `.env` file for server-side execution.
+
+### Technical
+
+**Q: What technology stack does MedKavach AI use?**
+A: MedKavach AI uses React 19, TypeScript 5.8, Vite 6, Tailwind CSS v4, Express 5, Google Gemini API, Vitest, and Oxlint.
+
+**Q: How are data updates handled between facilities?**
+A: Facilities report inventory balances, 7-day historical daily consumption, and batch expiry days in structured JSON records. The system uses constraint-aware redistribution algorithms to identify surplus-to-shortage transfer matches.
+
+**Q: Can MedKavach AI work without the Gemini API key?**
+A: Yes, a deterministic heuristic fallback engine automatically generates localized briefings when the Gemini API key is omitted or quotas are reached.
+
+**Q: Is MedKavach AI accessible?**
+A: Yes, the application meets WCAG 2.2 AA standards with semantic landmarks, `.sr-only` twin representations for SVG components, high-contrast focus visible outlines, ARIA live regions, and full Arabic `dir="rtl"` support.
+
+### Deployment
+
+**Q: How do I deploy MedKavach AI?**
+A: Run `npm run build` to create a production build, then deploy the `dist/` folder to any static hosting service. The Express server can be started with `npm run server:dev` or `node server.cjs`.
+
+**Q: What are the system requirements for running MedKavach AI?**
+A: Node.js 22+, approximately 2GB RAM, and modern browser support. The application is lightweight with a production bundle size of ~83.24 kB gzipped.
+
+**Q: Can I use MedKavach AI with existing pharmacy ERP systems?**
+A: MedKavach AI can ingest structured JSON data representing facility inventory, consumption patterns, and batch expiry information. It does not directly integrate with specific ERP systems but can be fed data exported from them.
+
+### Data & Privacy
+
+**Q: Where is patient or facility data stored?**
+A: MedKavach AI does not automatically store patient or facility data. Facilities must provide structured JSON records of inventory, consumption, and expiry data. The application can optionally integrate with Firebase Firestore, but ownership is scoped to `/users/{userId}/**` with default-deny access.
+
+**Q: Is the Gemini API key exposed to clients?**
+A: No, the Gemini API key is kept server-side only in `server/aiService.ts`. The client bundle never contains the API key.
+
+**Q: How does MedKavach AI ensure data privacy?**
+A: The application enforces strict input sanitization, CWE-209 safe error handling, Helmet CSP, dynamic CORS allowlists, 15 KB JSON payload caps, and 30 req/min rate limits. Firebase Rules enforce per-user ownership isolation.
 
 ---
 

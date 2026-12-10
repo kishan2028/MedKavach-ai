@@ -4,7 +4,7 @@
 // ============================================================
 
 import { describe, it, expect } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import App from '@/App';
 import { ExpiryHeatmap } from '@/components/Expiry/ExpiryHeatmap';
 import { NetworkGraphSvg } from '@/components/Redistribution/NetworkGraphSvg';
@@ -85,5 +85,20 @@ describe('Component layout & WCAG 2.2 AA rendering', () => {
     expect(screen.getByText(/Critical shortage detected/i)).toBeInTheDocument();
     expect(screen.getByText(/SHA-256 Cache Hit/i)).toBeInTheDocument();
     expect(screen.getByText(/Gateway timeout/i)).toBeInTheDocument();
+  });
+
+  it('renders the platform guide and expands FAQ answers', () => {
+    render(<App />);
+
+    expect(screen.getByRole('heading', { name: 'How MedKavach AI works' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'How it works' })).toHaveAttribute('href', '#how-it-works');
+
+    const question = screen.getByText('Does the platform transfer medicines automatically?');
+    const answerGroup = question.closest('details');
+    expect(answerGroup).not.toHaveAttribute('open');
+
+    fireEvent.click(question);
+    expect(answerGroup).toHaveAttribute('open');
+    expect(screen.getByText(/Every proposed transfer requires human authorization/)).toBeInTheDocument();
   });
 });

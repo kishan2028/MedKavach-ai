@@ -12,6 +12,10 @@ export const AppFooter = memo(function AppFooter() {
         <p>
           <strong className="text-slate-200">MedKavach AI</strong> — Proactive Medicine Supply Intelligence &amp; Redistribution Platform
         </p>
+        <nav aria-label="Platform information" className="flex items-center gap-3">
+          <a href="#how-it-works" className="text-slate-300 hover:text-emerald-400 transition-colors">How it works</a>
+          <a href="#faq" className="text-slate-300 hover:text-emerald-400 transition-colors">FAQ</a>
+        </nav>
         <div className="flex flex-wrap items-center gap-3">
           <span>WCAG 2.2 AA Accessible</span>
           <span aria-hidden="true">•</span>

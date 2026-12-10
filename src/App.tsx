@@ -10,6 +10,7 @@ import { LanguageCode, TabId } from '@/types';
 import { AppHeader } from '@/components/AppHeader';
 import { AlertBanner } from '@/components/AlertBanner';
 import { AppFooter } from '@/components/AppFooter';
+import { PlatformGuide } from '@/components/PlatformGuide';
 import { OverviewDashboard } from '@/components/Dashboard/OverviewDashboard';
 import { ExpiryIntelligence } from '@/components/Expiry/ExpiryIntelligence';
 import { RedistributionHub } from '@/components/Redistribution/RedistributionHub';
@@ -80,6 +81,7 @@ function AppShell() {
           />
         )}
         </div>
+        <PlatformGuide />
       </main>
 
       <AppFooter />
