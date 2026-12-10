@@ -31,7 +31,7 @@ export const InventoryEditor = memo(function InventoryEditor({
 
   return (
     <fieldset className="border border-[var(--stadium-border)] rounded-2xl p-5 bg-[var(--stadium-surface-elevated)] flex flex-col gap-4">
-      <legend className="text-sm font-bold text-emerald-400 px-2">
+      <legend className="text-sm font-bold text-emerald-700 dark:text-emerald-400 px-2">
         Interactive Supply Simulation Controls
       </legend>
 

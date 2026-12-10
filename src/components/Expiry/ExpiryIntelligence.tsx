@@ -34,7 +34,7 @@ export const ExpiryIntelligence = memo(function ExpiryIntelligence({
         </div>
         <div className="text-right">
           <span className="text-xs text-[var(--stadium-text-muted)] block">Avoidable Wastage Value</span>
-          <span className="text-2xl font-black text-amber-400">${totalLoss.toLocaleString()}</span>
+          <span className="text-2xl font-black text-amber-600 dark:text-amber-400">${totalLoss.toLocaleString()}</span>
         </div>
       </div>
 
@@ -61,7 +61,7 @@ export const ExpiryIntelligence = memo(function ExpiryIntelligence({
                 <td className="py-2 pr-3">{facMap.get(r.facilityId) ?? r.facilityId}</td>
                 <td className="py-2 pr-3">{medMap.get(r.medicineId) ?? r.medicineId}</td>
                 <td className="py-2 pr-3">{r.daysUntilExpiry}d</td>
-                <td className="py-2 pr-3 font-bold text-amber-300">{r.atRiskWastageUnits}</td>
+                <td className="py-2 pr-3 font-bold text-amber-700 dark:text-amber-300">{r.atRiskWastageUnits}</td>
                 <td className="py-2 pr-3">{r.recommendedAction}</td>
                 <td className="py-2"><StatusBadge level={r.riskLevel} /></td>
               </tr>

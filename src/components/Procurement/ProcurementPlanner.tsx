@@ -35,7 +35,7 @@ export const ProcurementPlanner = memo(function ProcurementPlanner({
         </div>
         <div className="text-right">
           <span className="text-xs text-[var(--stadium-text-muted)] block">Projected Order Budget</span>
-          <span className="text-2xl font-black text-sky-400">${totalBudget.toLocaleString()}</span>
+          <span className="text-2xl font-black text-sky-600 dark:text-sky-400">${totalBudget.toLocaleString()}</span>
         </div>
       </div>
 
@@ -65,7 +65,7 @@ export const ProcurementPlanner = memo(function ProcurementPlanner({
                   <td className="py-2 pr-3">{medMap.get(rec.medicineId) ?? rec.medicineId}</td>
                   <td className="py-2 pr-3">{rec.projectedPostTransferStock}</td>
                   <td className="py-2 pr-3">{rec.reorderPointUnits}</td>
-                  <td className="py-2 pr-3 font-bold text-emerald-400">{rec.recommendedOrderUnits} units</td>
+                  <td className="py-2 pr-3 font-bold text-emerald-700 dark:text-emerald-400">{rec.recommendedOrderUnits} units</td>
                   <td className="py-2 pr-3">{rec.orderByDays}d (LT {rec.leadTimeDays}d)</td>
                   <td className="py-2 pr-3">${rec.estimatedOrderCostUsd.toLocaleString()}</td>
                   <td className="py-2"><StatusBadge level={rec.urgency} /></td>

@@ -19,10 +19,10 @@ export const KpiStrip = memo(function KpiStrip({
   procurementCount,
 }: KpiStripProps) {
   const cards = [
-    { label: 'Critical Stockout Alerts', val: criticalCount, sub: 'Facilities under lead-time threshold', color: 'text-red-400' },
-    { label: 'Expiring Surplus Units', val: atRiskExpiryUnits, sub: 'Recoverable via FEFO transfer', color: 'text-amber-400' },
-    { label: 'Transfer Proposals Ready', val: proposalCount, sub: 'Constraint-checked matches', color: 'text-emerald-400' },
-    { label: 'Procurement Orders', val: procurementCount, sub: 'Lead-time reorder alerts', color: 'text-sky-400' },
+    { label: 'Critical Stockout Alerts', val: criticalCount, sub: 'Facilities under lead-time threshold', color: 'text-red-600 dark:text-red-400' },
+    { label: 'Expiring Surplus Units', val: atRiskExpiryUnits, sub: 'Recoverable via FEFO transfer', color: 'text-amber-600 dark:text-amber-400' },
+    { label: 'Transfer Proposals Ready', val: proposalCount, sub: 'Constraint-checked matches', color: 'text-emerald-600 dark:text-emerald-400' },
+    { label: 'Procurement Orders', val: procurementCount, sub: 'Lead-time reorder alerts', color: 'text-sky-600 dark:text-sky-400' },
   ];
 
   return (

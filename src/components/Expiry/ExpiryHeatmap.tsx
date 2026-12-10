@@ -41,8 +41,8 @@ export const ExpiryHeatmap = memo(function ExpiryHeatmap({ risks }: { risks: Exp
           return (
             <g key={`${r.facilityId}-${r.batchId}`}>
               <rect x={x} y={y} width={cellW} height={cellH} rx={10} fill={CELL_FILL[r.riskLevel]} stroke="var(--stadium-border)" />
-              <text x={x + 10} y={y + 20} fill="var(--stadium-text-primary)" fontSize="11" fontWeight="700">{r.batchId} · {r.facilityId}</text>
-              <text x={x + 10} y={y + 37} fill="var(--stadium-text-secondary)" fontSize="10">{r.daysUntilExpiry}d left · {r.batchQuantity} units</text>
+              <text x={x + 10} y={y + 20} fill="#ffffff" fontSize="11" fontWeight="700">{r.batchId} · {r.facilityId}</text>
+              <text x={x + 10} y={y + 37} fill="#e2e8f0" fontSize="10">{r.daysUntilExpiry}d left · {r.batchQuantity} units</text>
               <text x={x + 10} y={y + 53} fill="#fde68a" fontSize="10" fontWeight="700">Wastage risk: {r.atRiskWastageUnits}</text>
             </g>
           );

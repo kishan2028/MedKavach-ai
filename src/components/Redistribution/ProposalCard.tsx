@@ -31,7 +31,7 @@ export const ProposalCard = memo(function ProposalCard({
         <h4 className="text-sm font-bold text-[var(--stadium-text-primary)]">
           {proposal.sourceFacilityId} → {proposal.targetFacilityId} · {proposal.medicineId} ({proposal.transferUnits} units)
         </h4>
-        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-900/50 text-sky-300 border border-sky-500/40">
+        <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-300 dark:bg-sky-900/50 dark:text-sky-300 dark:border-sky-500/40">
           Score {proposal.feasibilityScore}/100 · {proposal.status}
         </span>
       </div>
@@ -39,10 +39,10 @@ export const ProposalCard = memo(function ProposalCard({
       <p className="text-xs text-[var(--stadium-text-secondary)]">{proposal.rationale}</p>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-[var(--stadium-text-muted)]">
-        <span>Target Runway: <strong className="text-emerald-400">{proposal.targetDaysRemainingBefore}d → {proposal.targetDaysRemainingAfter}d</strong></span>
-        <span>Batch Expiry: <strong className="text-amber-300">{proposal.batchId} ({proposal.batchDaysUntilExpiry}d)</strong></span>
+        <span>Target Runway: <strong className="text-emerald-700 dark:text-emerald-400">{proposal.targetDaysRemainingBefore}d → {proposal.targetDaysRemainingAfter}d</strong></span>
+        <span>Batch Expiry: <strong className="text-amber-700 dark:text-amber-300">{proposal.batchId} ({proposal.batchDaysUntilExpiry}d)</strong></span>
         <span>Transit: <strong className="text-[var(--stadium-text-primary)]">{proposal.distanceKm} km / {proposal.transitHours}h</strong></span>
-        <span>Wastage Saved: <strong className="text-emerald-300">{proposal.wastagePreventedUnits} units</strong></span>
+        <span>Wastage Saved: <strong className="text-emerald-700 dark:text-emerald-300">{proposal.wastagePreventedUnits} units</strong></span>
       </div>
 
       <div className="flex flex-wrap gap-2 pt-1">

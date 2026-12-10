@@ -68,7 +68,7 @@ export const DecisionIntelligence = memo(function DecisionIntelligence({
 
       <div aria-live="polite" aria-busy={isLoading} className="flex flex-col gap-4">
         {error && (
-          <div className="bg-red-900/40 border border-red-500/50 rounded-xl p-4 text-red-200 text-sm">
+          <div className="bg-red-50 border border-red-300 rounded-xl p-4 text-red-900 dark:bg-red-900/40 dark:border-red-500/50 dark:text-red-200 text-sm">
             ⚠️ {error}
           </div>
         )}
@@ -76,7 +76,7 @@ export const DecisionIntelligence = memo(function DecisionIntelligence({
         {insight && (
           <article className="bg-[var(--stadium-surface-elevated)] rounded-2xl border border-[var(--stadium-border)] p-5 flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-sm font-bold text-emerald-300">{insight.summary}</p>
+              <p className="text-sm font-bold text-emerald-700 dark:text-emerald-300">{insight.summary}</p>
               <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[var(--stadium-surface)] text-[var(--stadium-text-secondary)] border border-[var(--stadium-border)]">
                 {insight.generatedBy} · {insight.cached ? 'SHA-256 Cache Hit' : 'Live Compute'} · {insight.latencyMs}ms
               </span>
@@ -91,13 +91,13 @@ export const DecisionIntelligence = memo(function DecisionIntelligence({
               </div>
               <div className="bg-[var(--stadium-surface)] rounded-xl p-3 border border-[var(--stadium-border)]">
                 <h3 className="font-bold text-[var(--stadium-text-primary)] mb-2">Affected Facilities</h3>
-                <ul className="list-disc pl-4 space-y-1 text-amber-300">
+                <ul className="list-disc pl-4 space-y-1 text-amber-800 dark:text-amber-300">
                   {insight.affectedFacilities.map((item, idx) => <li key={idx}>{item}</li>)}
                 </ul>
               </div>
               <div className="bg-[var(--stadium-surface)] rounded-xl p-3 border border-[var(--stadium-border)]">
                 <h3 className="font-bold text-[var(--stadium-text-primary)] mb-2">Recommended Actions</h3>
-                <ul className="list-disc pl-4 space-y-1 text-emerald-300">
+                <ul className="list-disc pl-4 space-y-1 text-emerald-700 dark:text-emerald-300">
                   {insight.recommendedActions.map((item, idx) => <li key={idx}>{item}</li>)}
                 </ul>
               </div>

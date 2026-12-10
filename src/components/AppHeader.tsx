@@ -49,7 +49,7 @@ export const AppHeader = memo(function AppHeader({
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-base font-black text-[var(--stadium-text-primary)] leading-tight">{copy.appName}</h1>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-500/40">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 dark:bg-emerald-950 dark:text-emerald-400 dark:border-emerald-500/40">
                 ● {copy.liveBadge}
               </span>
             </div>
