@@ -44,17 +44,18 @@ export const RunwayChart = memo(function RunwayChart({
         ))}
       </ul>
 
-      <svg viewBox={`0 0 460 ${chartHeight}`} aria-hidden="true" role="presentation" className="w-full rounded-xl bg-[var(--stadium-surface)] p-2">
+      <svg viewBox={`0 0 520 ${chartHeight}`} aria-hidden="true" role="presentation" className="w-full rounded-xl bg-[var(--stadium-surface)] p-2">
         {visible.map((p, idx) => {
           const y = idx * rowHeight + 10;
-          const barWidth = Math.min(240, Math.max(8, (Math.min(p.daysUntilStockout, 30) / 30) * 240));
-          const label = `${facMap.get(p.facilityId) ?? p.facilityId} · ${medMap.get(p.medicineId) ?? p.medicineId}`;
+          const barWidth = Math.min(250, Math.max(8, (Math.min(p.daysUntilStockout, 30) / 30) * 250));
+          const rawLabel = `${facMap.get(p.facilityId) ?? p.facilityId} · ${medMap.get(p.medicineId) ?? p.medicineId}`;
+          const label = rawLabel.length > 26 ? `${rawLabel.slice(0, 25)}…` : rawLabel;
           return (
             <g key={`${p.facilityId}-${p.medicineId}`}>
               <text x={8} y={y + 14} fill="var(--stadium-text-secondary)" fontSize="11" fontWeight="600">{label}</text>
-              <rect x={165} y={y + 3} width={240} height={14} rx={4} fill="var(--stadium-border)" />
-              <rect x={165} y={y + 3} width={barWidth} height={14} rx={4} fill={RISK_COLORS[p.riskLevel]} />
-              <text x={414} y={y + 14} fill="var(--stadium-text-primary)" fontSize="11" fontWeight="700">{p.daysUntilStockout}d</text>
+              <rect x={204} y={y + 3} width={250} height={14} rx={4} fill="var(--stadium-border)" />
+              <rect x={204} y={y + 3} width={barWidth} height={14} rx={4} fill={RISK_COLORS[p.riskLevel]} />
+              <text x={464} y={y + 14} fill="var(--stadium-text-primary)" fontSize="11" fontWeight="700">{p.daysUntilStockout}d</text>
             </g>
           );
         })}
