@@ -14,6 +14,7 @@ import {
   BENCHMARK_MEDICINES,
   TRANSPORT_ROUTES,
 } from '@/lib/constants';
+import { applyApprovedTransfer, syncBatchesToStock } from '@/context/batchSync';
 import { ProposalStatus } from '@/types';
 
 describe('useRedistribution and useSupplyAnalytics hooks', () => {
@@ -61,5 +62,28 @@ describe('useRedistribution and useSupplyAnalytics hooks', () => {
     expect(analytics.current.stockoutPredictions.length).toBe(9);
     expect(analytics.current.alerts.some((a) => a.severity === 'critical')).toBe(true);
     expect(analytics.current.expiryRisks.some((e) => e.atRiskWastageUnits > 0)).toBe(true);
+  });
+
+  it('syncs FEFO batches on stock edits and approved transfers', () => {
+    const multiBatch = [
+      { batchId: 'B-X01', quantity: 60, daysUntilExpiry: 18 },
+      { batchId: 'B-X02', quantity: 40, daysUntilExpiry: 95 },
+    ];
+    const reduced = syncBatchesToStock(multiBatch, 70);
+    expect(reduced.reduce((s, b) => s + b.quantity, 0)).toBe(70);
+    expect(reduced.find((b) => b.batchId === 'B-X01')?.quantity).toBe(30);
+
+    const increased = syncBatchesToStock(multiBatch, 125);
+    expect(increased.reduce((s, b) => s + b.quantity, 0)).toBe(125);
+    expect(increased.find((b) => b.batchId === 'B-X02')?.quantity).toBe(65);
+
+    const transferred = applyApprovedTransfer(BENCHMARK_INVENTORY, 'FAC-B', 'FAC-A', 'MED-X', 24);
+    const source = transferred.find((r) => r.facilityId === 'FAC-B' && r.medicineId === 'MED-X');
+    const target = transferred.find((r) => r.facilityId === 'FAC-A' && r.medicineId === 'MED-X');
+    expect(source?.currentStock).toBe(76);
+    expect(source?.batches.reduce((s, b) => s + b.quantity, 0)).toBe(76);
+    expect(source?.batches.find((b) => b.batchId === 'B-X01')?.quantity).toBe(36);
+    expect(target?.currentStock).toBe(29);
+    expect(target?.batches.some((b) => b.batchId === 'XFER-FAC-B' && b.quantity === 24 && b.daysUntilExpiry === 18)).toBe(true);
   });
 });

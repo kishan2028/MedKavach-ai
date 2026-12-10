@@ -61,4 +61,18 @@ describe('User interactions & DOM event flows', () => {
     fireEvent.change(langSelect, { target: { value: 'ar' } });
     expect(document.querySelector('[dir="rtl"]')).toBeInTheDocument();
   });
+
+  it('syncs Stockout Radar edits and scenario switches with Expiry Intelligence', () => {
+    render(<App />);
+    const scenarioSelect = screen.getByLabelText(/Dataset Scenario/i);
+    fireEvent.change(scenarioSelect, { target: { value: 'regional' } });
+
+    const stockInput = screen.getByLabelText(/Current Stock \(units\)/i) as HTMLInputElement;
+    expect(Number(stockInput.value)).toBe(12);
+    fireEvent.change(stockInput, { target: { value: '50' } });
+    expect(Number(stockInput.value)).toBe(50);
+
+    fireEvent.click(screen.getByRole('tab', { name: /Expiry Intelligence/i }));
+    expect(screen.getByText(/Batch-Level FEFO Action Ledger/i)).toBeInTheDocument();
+  });
 });

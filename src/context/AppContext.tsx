@@ -18,6 +18,7 @@ import { clearSavedInventory, loadSavedInventory, saveInventoryState } from '@/s
 import { useRedistribution } from '@/hooks/useRedistribution';
 import { useSupplyAnalytics } from '@/hooks/useSupplyAnalytics';
 import { LanguageCode, ProposalStatus, ScenarioId, TabId, type InventoryRecord } from '@/types';
+import { applyApprovedTransfer, syncBatchesToStock } from './batchSync';
 import { AppContext } from './contextRef';
 
 function getScenarioBaseline(scenario: ScenarioId) {
@@ -25,29 +26,6 @@ function getScenarioBaseline(scenario: ScenarioId) {
     return { facilities: REGIONAL_FACILITIES, medicines: REGIONAL_MEDICINES, inventory: REGIONAL_INVENTORY };
   }
   return { facilities: BENCHMARK_FACILITIES, medicines: BENCHMARK_MEDICINES, inventory: BENCHMARK_INVENTORY };
-}
-
-function applyApprovedTransfer(
-  records: InventoryRecord[],
-  sourceId: string,
-  targetId: string,
-  medicineId: string,
-  units: number,
-): InventoryRecord[] {
-  return records.map((rec) => {
-    if (rec.medicineId !== medicineId) return rec;
-    if (rec.facilityId === sourceId) {
-      return { ...rec, currentStock: Math.max(0, rec.currentStock - units) };
-    }
-    if (rec.facilityId === targetId) {
-      return {
-        ...rec,
-        currentStock: rec.currentStock + units,
-        batches: [...rec.batches, { batchId: `XFER-${sourceId}`, quantity: units, daysUntilExpiry: 18 }],
-      };
-    }
-    return rec;
-  });
 }
 
 export function AppContextProvider({ children }: { children: ReactNode }) {
@@ -88,7 +66,7 @@ export function AppContextProvider({ children }: { children: ReactNode }) {
         const next = prev.map((rec) => {
           if (rec.facilityId !== facilityId || rec.medicineId !== medicineId) return rec;
           const nextHistory = Array.from({ length: 7 }, () => dailyRate);
-          const nextBatches = rec.batches.map((b, idx) => (idx === 0 ? { ...b, quantity: stock } : b));
+          const nextBatches = syncBatchesToStock(rec.batches, stock);
           return { ...rec, currentStock: stock, dailyConsumptionHistory: nextHistory, batches: nextBatches };
         });
         saveInventoryState(scenario, next);

@@ -22,7 +22,10 @@ export const InventoryEditor = memo(function InventoryEditor({
   const [facilityId, setFacilityId] = useState(facilities[0]?.id ?? 'FAC-A');
   const [medicineId, setMedicineId] = useState(medicines[0]?.id ?? 'MED-X');
 
-  const current = inventory.find((r) => r.facilityId === facilityId && r.medicineId === medicineId);
+  const activeFacilityId = facilities.some((f) => f.id === facilityId) ? facilityId : (facilities[0]?.id ?? 'FAC-A');
+  const activeMedicineId = medicines.some((m) => m.id === medicineId) ? medicineId : (medicines[0]?.id ?? 'MED-X');
+
+  const current = inventory.find((r) => r.facilityId === activeFacilityId && r.medicineId === activeMedicineId);
   const currentStock = current?.currentStock ?? 0;
   const currentRate = current?.dailyConsumptionHistory[current.dailyConsumptionHistory.length - 1] ?? 1;
 
@@ -37,7 +40,7 @@ export const InventoryEditor = memo(function InventoryEditor({
           <label htmlFor="sim-facility" className="text-xs text-[var(--stadium-text-muted)] font-medium">Facility</label>
           <select
             id="sim-facility"
-            value={facilityId}
+            value={activeFacilityId}
             onChange={(e) => setFacilityId(e.target.value)}
             className="bg-[var(--stadium-surface)] border border-[var(--stadium-border)] rounded-lg px-3 py-1.5 text-sm text-[var(--stadium-text-primary)] focus:outline-none focus:ring-2 focus:ring-emerald-500"
           >
@@ -51,7 +54,7 @@ export const InventoryEditor = memo(function InventoryEditor({
           <label htmlFor="sim-medicine" className="text-xs text-[var(--stadium-text-muted)] font-medium">Medicine</label>
           <select
             id="sim-medicine"
-            value={medicineId}
+            value={activeMedicineId}
             onChange={(e) => setMedicineId(e.target.value)}
             className="bg-[var(--stadium-surface)] border border-[var(--stadium-border)] rounded-lg px-3 py-1.5 text-sm text-[var(--stadium-text-primary)] focus:outline-none focus:ring-2 focus:ring-emerald-500"
           >
@@ -70,7 +73,7 @@ export const InventoryEditor = memo(function InventoryEditor({
             max={5000}
             step={1}
             value={currentStock}
-            onChange={(e) => onUpdate(facilityId, medicineId, Math.max(0, Number(e.target.value) || 0), currentRate)}
+            onChange={(e) => onUpdate(activeFacilityId, activeMedicineId, Math.max(0, Number(e.target.value) || 0), currentRate)}
             className="bg-[var(--stadium-surface)] border border-[var(--stadium-border)] rounded-lg px-3 py-1.5 text-sm text-[var(--stadium-text-primary)] focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
@@ -84,7 +87,7 @@ export const InventoryEditor = memo(function InventoryEditor({
             max={500}
             step={0.25}
             value={currentRate}
-            onChange={(e) => onUpdate(facilityId, medicineId, currentStock, Math.max(0.5, Number(e.target.value) || 0.5))}
+            onChange={(e) => onUpdate(activeFacilityId, activeMedicineId, currentStock, Math.max(0.5, Number(e.target.value) || 0.5))}
             className="bg-[var(--stadium-surface)] border border-[var(--stadium-border)] rounded-lg px-3 py-1.5 text-sm text-[var(--stadium-text-primary)] focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
