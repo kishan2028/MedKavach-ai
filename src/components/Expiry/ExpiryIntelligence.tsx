@@ -5,6 +5,7 @@
 
 import { memo, useState } from 'react';
 import type { ExpiryRiskAssessment, Facility, Medicine } from '@/types';
+import { formatInr } from '@/lib/formatCurrency';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { ExpiryHeatmap } from './ExpiryHeatmap';
 
@@ -43,7 +44,7 @@ export const ExpiryIntelligence = memo(function ExpiryIntelligence({
         </div>
         <div className="text-right">
           <span className="text-xs text-[var(--stadium-text-muted)] block">Money at Risk of Waste</span>
-          <span className="text-2xl font-black text-amber-600 dark:text-amber-400">${totalLoss.toLocaleString()}</span>
+          <span className="text-2xl font-black text-amber-600 dark:text-amber-400">{formatInr(totalLoss)}</span>
         </div>
       </div>
 
@@ -78,7 +79,7 @@ export const ExpiryIntelligence = memo(function ExpiryIntelligence({
                 <span className="font-semibold">{b.atRiskWastageUnits} of {b.batchQuantity} units</span>
                 <span>of {medMap.get(b.medicineId) ?? b.medicineId} will expire in</span>
                 <span className="font-bold text-red-700 dark:text-red-300">{b.daysUntilExpiry} days</span>
-                <span>(${b.estimatedLossUsd.toLocaleString()} loss) →</span>
+                <span>({formatInr(b.estimatedLossUsd)} loss) →</span>
                 <span className="font-bold underline">{b.recommendedAction}</span>
               </li>
             ))}
@@ -138,7 +139,7 @@ export const ExpiryIntelligence = memo(function ExpiryIntelligence({
                 <td className="py-2 pr-3 font-bold">
                   {r.atRiskWastageUnits > 0 ? (
                     <span className="text-amber-700 dark:text-amber-300">
-                      {r.atRiskWastageUnits}u (${r.estimatedLossUsd.toLocaleString()})
+                      {r.atRiskWastageUnits}u ({formatInr(r.estimatedLossUsd)})
                     </span>
                   ) : (
                     <span className="text-emerald-700 dark:text-emerald-400">0u (Safe)</span>
