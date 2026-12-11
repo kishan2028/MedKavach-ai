@@ -32,7 +32,9 @@ function computeNetPostTransferStock(
   pred: StockoutPrediction,
   proposals: TransferProposal[],
 ): number {
-  const active = proposals.filter((p) => p.medicineId === pred.medicineId && p.status !== ProposalStatus.Declined);
+  const active = proposals.filter(
+    (p) => p.medicineId === pred.medicineId && p.status !== ProposalStatus.Declined && p.status !== ProposalStatus.Dispatched,
+  );
   const inbound = active.filter((p) => p.targetFacilityId === pred.facilityId).reduce((s, p) => s + p.transferUnits, 0);
   const outbound = active.filter((p) => p.sourceFacilityId === pred.facilityId).reduce((s, p) => s + p.transferUnits, 0);
   return Math.max(0, pred.currentStock + inbound - outbound);

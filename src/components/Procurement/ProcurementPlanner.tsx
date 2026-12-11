@@ -41,8 +41,13 @@ export const ProcurementPlanner = memo(function ProcurementPlanner({
       </div>
 
       {recommendations.length === 0 ? (
-        <div className="text-center py-8 text-[var(--stadium-text-muted)] bg-[var(--stadium-surface-elevated)] rounded-2xl border border-[var(--stadium-border)]">
-          <p>No external purchase orders required — projected stock stays above reorder points.</p>
+        <div className="text-center py-8 px-4 text-[var(--stadium-text-muted)] bg-[var(--stadium-surface-elevated)] rounded-2xl border border-[var(--stadium-border)] flex flex-col gap-2">
+          <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+            ✅ No external purchase orders required right now
+          </p>
+          <p className="text-xs max-w-xl mx-auto">
+            Active inter-facility transfers in <strong>Smart Redistribution</strong> keep every facility above its safety reorder point. To test external buying, decline a transfer proposal, switch to <strong>Regional Network</strong>, or lower stock in <strong>Stockout Radar</strong>.
+          </p>
         </div>
       ) : (
         <div className="bg-[var(--stadium-surface-elevated)] rounded-2xl border border-[var(--stadium-border)] p-5 overflow-x-auto">
