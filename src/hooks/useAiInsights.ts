@@ -42,6 +42,8 @@ function buildLocalFallbackBrief(items: SupplyTelemetryItem[]): AiDecisionExplan
     affectedFacilities,
     recommendedActions,
     generatedBy: 'heuristic',
+    cached: false,
+    latencyMs: 1,
   };
 }
 
