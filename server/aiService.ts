@@ -51,7 +51,8 @@ export async function getSupplyDecisionBrief(
   const genAi = getAiClient();
   if (genAi) {
     try {
-      const model = genAi.getGenerativeModel({ model: 'gemini-3.8-flash' });
+      const modelName = process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash';
+      const model = genAi.getGenerativeModel({ model: modelName });
       const result = await model.generateContent(buildPrompt(req), { timeout: 8000 });
       const parsed = parseAiJson(result.response.text());
       if (parsed) response = { ...parsed, generatedBy: 'gemini' };
