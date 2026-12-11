@@ -16,7 +16,7 @@ interface LeafletMapInstance {
 interface LeafletLayer {
   addTo: (target: LeafletMapInstance | LeafletLayerGroup) => LeafletLayer;
   bindPopup: (html: string) => LeafletLayer;
-  bindTooltip: (text: string, options?: { sticky?: boolean; direction?: string }) => LeafletLayer;
+  bindTooltip: (text: string, options?: { sticky?: boolean; permanent?: boolean; direction?: string; className?: string }) => LeafletLayer;
   setUrl?: (url: string) => void;
 }
 
@@ -153,8 +153,10 @@ export const FacilityLeafletMap = memo(function FacilityLeafletMap({
           dashArray: p.status === ProposalStatus.Pending ? '7, 6' : undefined,
         },
       )
-        .bindTooltip(`${p.sourceFacilityId} → ${p.targetFacilityId}: ${p.transferUnits}u (${p.medicineId}) · ${p.status}`, {
-          sticky: true,
+        .bindTooltip(`${p.transferUnits}u (${p.medicineId}) · ${p.distanceKm} km`, {
+          permanent: true,
+          direction: 'center',
+          className: 'route-distance-badge',
         })
         .bindPopup(
           `<strong>${p.sourceFacilityId} → ${p.targetFacilityId}</strong><br/>${p.transferUnits} units (${p.medicineId})<br/>${p.distanceKm} km · ${p.transitHours}h<br/>Status: <b>${p.status}</b>`,

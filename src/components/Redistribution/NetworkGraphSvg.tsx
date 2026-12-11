@@ -67,8 +67,8 @@ export const NetworkGraphSvg = memo(function NetworkGraphSvg({
           const labelY = Math.min(214, Math.max(16, 0.25 * src.y + 0.5 * ctrlY + 0.25 * dst.y));
 
           const color = p.status === ProposalStatus.Declined ? 'var(--stadium-text-muted)' : 'var(--stadium-green)';
-          const labelText = `${p.transferUnits}u (${p.medicineId})`;
-          const pillW = Math.max(72, labelText.length * 6.2 + 12);
+          const labelText = `${p.transferUnits}u (${p.medicineId}) · ${p.distanceKm} km`;
+          const pillW = Math.max(96, labelText.length * 5.8 + 14);
 
           return (
             <g key={p.proposalId}>
