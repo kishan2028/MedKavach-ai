@@ -93,3 +93,7 @@ body {
   white-space: nowrap;
   border-width: 0;
 }
+
+.dark .leaflet-tile-pane {
+  filter: brightness(0.78) invert(1) contrast(1.08) hue-rotate(195deg) saturate(0.65);
+}

@@ -101,18 +101,13 @@ export const FacilityLeafletMap = memo(function FacilityLeafletMap({
     const group = layerGroupRef.current;
     if (!leafletReady || !L || !map || !group) return;
 
-    const tileUrl =
-      theme === 'dark'
-        ? 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'
-        : 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+    const tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
     if (!tileRef.current) {
       tileRef.current = L.tileLayer(tileUrl, {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        attribution: '&copy; OpenStreetMap contributors',
         maxZoom: 18,
       }).addTo(map);
-    } else {
-      tileRef.current.setUrl?.(tileUrl);
     }
 
     group.clearLayers();

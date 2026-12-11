@@ -22,7 +22,7 @@ export const helmetMiddleware = helmet({
       scriptSrc: ["'self'", 'https://unpkg.com'],
       styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://unpkg.com'],
       fontSrc: ["'self'", 'https://fonts.gstatic.com'],
-      imgSrc: ["'self'", 'data:', 'https://*.basemaps.cartocdn.com', 'https://*.tile.openstreetmap.org'],
+      imgSrc: ["'self'", 'data:', 'https://tile.openstreetmap.org', 'https://*.tile.openstreetmap.org'],
       connectSrc: ["'self'", 'https://*.googleapis.com'],
       objectSrc: ["'none'"],
       upgradeInsecureRequests: [],
