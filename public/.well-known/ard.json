@@ -1,0 +1,20 @@
+{
+  "name": "MedKavach AI",
+  "description": "Proactive AI-powered medicine supply intelligence and smart inter-facility redistribution platform.",
+  "version": "1.0.0",
+  "documentation": "/llms.txt",
+  "resources": [
+    {
+      "name": "Health Check",
+      "path": "/api/health",
+      "method": "GET",
+      "description": "Returns gateway health status and timestamp."
+    },
+    {
+      "name": "Supply Decision Intelligence",
+      "path": "/api/supply-insights",
+      "method": "POST",
+      "description": "Generates multilingual supply-chain stockout, expiry, and redistribution briefings."
+    }
+  ]
+}

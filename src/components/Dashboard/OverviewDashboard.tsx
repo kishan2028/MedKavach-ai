@@ -45,6 +45,7 @@ export const OverviewDashboard = memo(function OverviewDashboard({
 
   return (
     <section aria-label="Predictive Stockout Intelligence Dashboard" className="flex flex-col gap-5 fade-in">
+      <h2 className="sr-only">Predictive Stockout Radar &amp; Simulation</h2>
       <KpiStrip
         criticalCount={criticalCount}
         atRiskExpiryUnits={atRiskExpiryUnits}

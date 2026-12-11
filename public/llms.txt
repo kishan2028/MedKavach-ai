@@ -1,0 +1,17 @@
+# MedKavach AI
+
+> Proactive AI-powered medicine supply intelligence and smart inter-facility redistribution platform preventing essential medicine stockouts and avoidable expiry wastage across regional healthcare networks.
+
+## Core Capabilities
+
+- [Stockout Radar](/) : Exponentially weighted daily consumption forecasting and stockout runway alerts.
+- [Expiry Intelligence](/) : Batch-level FEFO expiry wastage analysis and financial risk tracking in INR.
+- [Smart Redistribution](/) : Constraint-aware inter-facility transfer matching with interactive OpenStreetMap/Leaflet routing.
+- [Procurement Plan](/) : Lead-time-adjusted reorder point (ROP) and EOQ purchase recommendations.
+
+## API & Discovery
+
+- [Health Check API](/api/health) : Gateway health and service status endpoint (`GET`).
+- [AI Decision Intelligence API](/api/supply-insights) : Server-side supply decision briefing endpoint (`POST`).
+- [ARD Manifest](/.well-known/ard.json) : Agentic Resource Discovery manifest.
+- [Robots Policy](/robots.txt) : Crawler directives.
