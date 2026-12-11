@@ -22,6 +22,8 @@ export interface Facility {
   region: string;
   x: number;
   y: number;
+  lat?: number;
+  lng?: number;
   hasColdChain: boolean;
 }
 

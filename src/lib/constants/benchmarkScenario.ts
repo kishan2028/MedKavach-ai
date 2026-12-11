@@ -6,9 +6,9 @@
 import { ColdChainTier, type Facility, type InventoryRecord, type Medicine } from '@/types';
 
 export const BENCHMARK_FACILITIES: Facility[] = [
-  { id: 'FAC-A', name: 'Facility A (Metro General)', shortCode: 'FAC-A', region: 'Central District', x: 110, y: 130, hasColdChain: true },
-  { id: 'FAC-B', name: 'Facility B (Northside Medical)', shortCode: 'FAC-B', region: 'North Corridor', x: 250, y: 55, hasColdChain: true },
-  { id: 'FAC-C', name: 'Facility C (Eastview Clinic)', shortCode: 'FAC-C', region: 'East Sector', x: 380, y: 155, hasColdChain: true },
+  { id: 'FAC-A', name: 'Facility A (Metro General)', shortCode: 'FAC-A', region: 'Central District', x: 110, y: 130, lat: 28.6139, lng: 77.209, hasColdChain: true },
+  { id: 'FAC-B', name: 'Facility B (Northside Medical)', shortCode: 'FAC-B', region: 'North Corridor', x: 250, y: 55, lat: 28.7241, lng: 77.1525, hasColdChain: true },
+  { id: 'FAC-C', name: 'Facility C (Eastview Clinic)', shortCode: 'FAC-C', region: 'East Sector', x: 380, y: 155, lat: 28.6358, lng: 77.3614, hasColdChain: true },
 ];
 
 export const BENCHMARK_MEDICINES: Medicine[] = [

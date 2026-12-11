@@ -6,10 +6,10 @@
 import { ColdChainTier, type Facility, type InventoryRecord, type Medicine } from '@/types';
 
 export const REGIONAL_FACILITIES: Facility[] = [
-  { id: 'FAC-A', name: 'Metro General Hospital', shortCode: 'METRO', region: 'Central', x: 95, y: 125, hasColdChain: true },
-  { id: 'FAC-B', name: 'Northside Trauma Hub', shortCode: 'NORTH', region: 'North', x: 240, y: 50, hasColdChain: true },
-  { id: 'FAC-C', name: 'Eastview Community Care', shortCode: 'EAST', region: 'East', x: 390, y: 120, hasColdChain: true },
-  { id: 'FAC-D', name: 'Harbor Rural Pharmacy', shortCode: 'HARBOR', region: 'South', x: 245, y: 195, hasColdChain: false },
+  { id: 'FAC-A', name: 'Metro General Hospital', shortCode: 'METRO', region: 'Central', x: 95, y: 125, lat: 28.6139, lng: 77.209, hasColdChain: true },
+  { id: 'FAC-B', name: 'Northside Trauma Hub', shortCode: 'NORTH', region: 'North', x: 240, y: 50, lat: 28.7241, lng: 77.1525, hasColdChain: true },
+  { id: 'FAC-C', name: 'Eastview Community Care', shortCode: 'EAST', region: 'East', x: 390, y: 120, lat: 28.6358, lng: 77.3614, hasColdChain: true },
+  { id: 'FAC-D', name: 'Harbor Rural Pharmacy', shortCode: 'HARBOR', region: 'South', x: 245, y: 195, lat: 28.4595, lng: 77.0266, hasColdChain: false },
 ];
 
 export const REGIONAL_MEDICINES: Medicine[] = [
