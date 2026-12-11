@@ -22,7 +22,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       const saved = localStorage.getItem('theme') as ThemeMode | null;
       if (saved) return saved;
       // Check system preference as fallback
-      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      if (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
         return 'dark';
       }
     }
